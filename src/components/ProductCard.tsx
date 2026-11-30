@@ -2,15 +2,7 @@ import formatPrice from "../utils/formatPrice";
 
 import { Link } from "react-router-dom";
 
-type Product = {
-    id: number;
-    title: string;
-    thumbnail: string;
-    brand?: string;
-    category: string;
-    rating: number;
-    price: number;
-};
+import type { Product } from "../types";
 
 type ProductCardProps = {
     product: Product;

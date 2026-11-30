@@ -8,41 +8,18 @@ import ProductDetails from "./pages/ProductDetails";
 
 import "./App.css";
 
-type Product = {
-  id: number;
-  title: string;
-  thumbnail: string;
-  brand?: string;
-  category: string;
-  rating: number;
-  price: number;
-  description?: string;
-};
+import type {
+  Product,
+  Category,
+  CartItem,
+  SortOption,
+  ProductsResponse
+} from "./types";
 
-type CartItem = Product & {
-  quantity: number;
-};
-
-type Category = {
-  slug: string;
-  name: string;
-  url?: string;
-};
+import { isSortOption } from "./types";
+import { throttle } from "./utils/throttle";
 
 const PRODUCTS_PER_PAGE = 8;
-
-function throttle(callback: () => void, delay: number): () => void {
-  let lastCall = 0;
-
-  return function () {
-    const now = Date.now();
-
-    if (now - lastCall >= delay) {
-      lastCall = now;
-      callback();
-    }
-  };
-}
 
 function App() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -57,7 +34,15 @@ function App() {
 
   const [search, setSearch] = useState<string>(searchParams.get("search") || "");
   const [category, setCategory] = useState<string>(searchParams.get("category") || "");
-  const [sort, setSort] = useState<string>(searchParams.get("sort") || "default");
+  const [sort, setSort] = useState<SortOption>(() => {
+    const value = searchParams.get("sort") || "default";
+
+    if (isSortOption(value)) {
+      return value;
+    }
+
+    return "default";
+  });
   const [minPrice, setMinPrice] = useState<string>(searchParams.get("minPrice") || "");
   const [maxPrice, setMaxPrice] = useState<string>(searchParams.get("maxPrice") || "");
   const [minRating, setMinRating] = useState<string>(searchParams.get("rating") || "");
@@ -133,7 +118,7 @@ function App() {
           throw new Error("Failed to load products");
         }
 
-        const data: { products: Product[] } = await response.json();
+        const data: ProductsResponse = await response.json();
 
         setProducts(data.products);
       } catch (error) {
@@ -320,6 +305,13 @@ function App() {
     setCurrentPage(1);
   };
 
+  const handleSortChange = (value: string): void => {
+  if (isSortOption(value)) {
+    setSort(value);
+    setCurrentPage(1);
+    }
+  };
+
   const clearFilters = (): void => {
     setSearch("");
     setCategory("");
@@ -353,7 +345,7 @@ function App() {
         category={category}
         onCategoryChange={(value: string) => updateFilter(setCategory, value)}
         sort={sort}
-        onSortChange={(value: string) => updateFilter(setSort, value)}
+        onSortChange={handleSortChange}
         minPrice={minPrice}
         onMinPriceChange={(value: string) => updateFilter(setMinPrice, value)}
         maxPrice={maxPrice}

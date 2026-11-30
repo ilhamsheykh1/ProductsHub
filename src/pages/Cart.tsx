@@ -2,14 +2,7 @@ import formatPrice from "../utils/formatPrice";
 
 import { Link } from "react-router-dom";
 
-type CartItem = {
-    price: number;
-    quantity: number;
-    id: number;
-    thumbnail: string;
-    title: string;
-    category: string;
-};
+import type { CartItem } from "../types";
 
 type CartProps = {
     cart: CartItem[];

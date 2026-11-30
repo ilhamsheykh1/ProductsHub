@@ -1,14 +1,6 @@
 import ProductCard from "./ProductCard";
 
-type Product = {
-    id: number;
-    title: string;
-    thumbnail: string;
-    brand?: string;
-    category: string;
-    rating: number;
-    price: number;
-};
+import type { Product } from "../types";
 
 type ProductListProps = {
     products: Product[];

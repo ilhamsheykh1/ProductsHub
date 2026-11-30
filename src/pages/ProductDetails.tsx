@@ -3,27 +3,7 @@ import formatPrice from "../utils/formatPrice";
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 
-type Review = {
-    reviewerName: string;
-    reviewerEmail: string;
-    rating: number;
-    comment: string;
-    date: number;
-};
-
-type Product = {
-    id: number;
-    title: string;
-    description: string;
-    category: string;
-    brand?: string;
-    price: number;
-    rating: number;
-    stock: number;
-    thumbnail: string;
-    images?: string[];
-    reviews: Review[];
-};
+import type { Product } from "../types";
 
 type ProductDetailsProps = {
     addToCart: (product: Product) => void;

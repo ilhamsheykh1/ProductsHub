@@ -1,7 +1,4 @@
-type Category = {
-    slug: string;
-    name: string;
-};
+import type { Category } from "../types";
 
 type FiltersProps ={
     search: string;
